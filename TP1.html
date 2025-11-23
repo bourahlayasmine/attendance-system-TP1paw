@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attendance TP1</title>
+
+  <link rel="stylesheet" href="TP1.css" />
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h1>Attendance TP1</h1>
+    </div>
+    <div class="nav-right">
+      <button class="nav-link" data-target="attendanceTable">Attendance</button>
+      <button class="nav-link" data-target="addSection">Add Student</button>
+      <button class="nav-link" data-target="reportSection">Reports</button>
+      <button id="resetAll" class="btn small">Reset All</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ======================= TABLE (with Search) =========================== -->
+    <section class="card table-section">
+      <h2>Attendance Table</h2>
+
+      <!-- Search box -->
+      <div class="search-row">
+        <label for="tableSearch" class="sr-only">Search students</label>
+        <input id="tableSearch" type="search" placeholder="Search by ID, last name or first name..." />
+      </div>
+
+      <div class="table-wrap">
+        <table id="attendanceTable" aria-describedby="attDesc">
+          <caption id="attDesc">Student attendance and participation</caption>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Last</th>
+              <th>First</th>
+              <th>Course</th>
+
+              <th class="narrow">S1</th><th class="narrow">S2</th>
+              <th class="narrow">S3</th><th class="narrow">S4</th>
+              <th class="narrow">S5</th><th class="narrow">S6</th>
+
+              <th class="narrow">P1</th><th class="narrow">P2</th>
+              <th class="narrow">P3</th><th class="narrow">P4</th>
+              <th class="narrow">P5</th><th class="narrow">P6</th>
+
+              <th class="narrow">Abs</th>
+              <th class="narrow">Parts</th>
+              <th>Message</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <button id="showReport" class="btn">Show Report</button>
+        <button id="highlightExcellent" class="btn">Highlight Excellent</button>
+        <button id="resetColors" class="btn">Reset Colors</button>
+      </div>
+    </section>
+
+    <!-- ======================= ADD STUDENT ====================== -->
+    <section class="card add-section" id="addSection">
+      <h2>Add Student</h2>
+
+      <form id="addStudentForm" novalidate>
+
+        <div class="form-row">
+          <label for="studentId">Student ID</label>
+          <input id="studentId" type="text" required placeholder="Enter your student ID" />
+          <div class="error" id="err-id"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" type="text" required placeholder="Enter your last name" />
+          <div class="error" id="err-last"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <input id="firstName" type="text" required placeholder="Enter your first name" />
+          <div class="error" id="err-first"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" required placeholder="Enter your email address" />
+          <div class="error" id="err-email"></div>
+        </div>
+
+        <div class="form-row form-actions">
+          <button type="submit" class="btn">Submit</button>
+          <span id="confirmMsg" class="confirm"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================= REPORT =========================== -->
+    <section class="card report-section" id="reportSection"
+      style="display:none; max-width:500px; margin:18px auto;">
+      <h3>Report</h3>
+
+      <div class="report-stats">
+        <div>Total students: <strong id="statTotal">0</strong></div>
+        <div>With a present: <strong id="statPresent">0</strong></div>
+        <div>Participated: <strong id="statParticipated">0</strong></div>
+      </div>
+
+      <div class="chart-wrap" style="height:180px;">
+        <canvas id="reportChart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="TP1.JS"></script>
+</body>
+</html>
